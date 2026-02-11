@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Комфортная сделка — калькулятор выгоды</title>
+  <meta name="description" content="Калькулятор выгоды участия в программе Комфортная сделка для агентов и агентств. Результат за 3 месяца." />
+
+  <style>
+    :root{
+      --av-blue:#00A8FF;
+      --av-green:#00D084;
+      --av-red:#FF5A5F;
+      --av-purple:#7C5CFF;
+
+      --bg:#ffffff;
+      --text:#0B1220;
+      --muted:#5B6673;
+
+      --line:#E7EDF5;
+      --card:#F6F8FB;
+      --card2:#F2F5FA;
+
+      --blueSoft: rgba(0,168,255,.10);
+      --greenSoft: rgba(0,208,132,.12);
+      --redSoft: rgba(255,90,95,.10);
+      --purpleSoft: rgba(124,92,255,.12);
+
+      --shadow: 0 10px 30px rgba(10,20,40,.07);
+      --radius:20px;
+      --radius2:14px;
+      --max:1120px;
+
+      --focus: 0 0 0 4px rgba(0,168,255,.20);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:26px 18px 64px}
+
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; padding:10px 0 18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; font-weight:900;
+      letter-spacing:.2px;
+    }
+    .logoDots{display:flex; gap:0}
+    .logoDots span{
+      width:10px;height:10px;border-radius:999px;display:inline-block;
+      border:2px solid #fff; margin-left:-3px;
+    }
+
+    /* HERO */
+    .hero{display:grid; grid-template-columns:1fr; gap:16px;}
+    .heroCard{
+      border:1px solid var(--line); border-radius:var(--radius);
+      padding:22px; background:#fff; box-shadow: var(--shadow);
+      position:relative; overflow:hidden;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute; inset:-120px -140px auto auto;
+      width:320px; height:320px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(0,168,255,.28), rgba(0,208,132,.18), rgba(124,92,255,.12), transparent 65%);
+      filter: blur(2px);
+    }
+    .heroContent{position:relative}
+    h1{margin:0 0 10px; font-size:36px; line-height:1.08}
+    .sub{margin:0 0 16px; color:var(--muted); font-size:15px; line-height:1.48}
+
+    .btnRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .btn{
+      border:none; cursor:pointer; padding:12px 16px; border-radius:14px;
+      font-weight:900; font-size:14px;
+      transition: transform .08s ease, box-shadow .08s ease, opacity .08s ease;
+    }
+    .btn:active{transform: translateY(1px)}
+    .btnPrimary{background: var(--av-green); color:#06140f}
+    .btnPrimary:hover{box-shadow: 0 10px 24px rgba(0,208,132,.22)}
+    .btnGhost{background:#fff; border:1px solid var(--line); color: var(--text)}
+    .btnGhost:hover{box-shadow: 0 10px 24px rgba(10,20,40,.06)}
+    .btnBlue{background: var(--av-blue); color:#06140f}
+    .btnBlue:hover{box-shadow: 0 10px 24px rgba(0,168,255,.22)}
+
+    .bullets{display:grid; gap:10px; margin:16px 0 0}
+    .bullet{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px; background: var(--card); border-radius:var(--radius2);
+      border:1px solid rgba(231,237,245,.7);
+    }
+    .dot{
+      width:22px; height:22px; border-radius:999px;
+      display:flex; align-items:center; justify-content:center;
+      font-weight:1000; font-size:12px;
+      background: var(--greenSoft); color: #0a7b55;
+      flex:0 0 auto;
+    }
+    .bullet b{font-weight:1100}
+
+    /* SECTIONS */
+    .section{margin-top:22px}
+    .sectionTitle{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; margin:0 0 12px;
+    }
+    .sectionTitle h2{margin:0; font-size:22px}
+    .sectionTitle p{margin:0; color:var(--muted); font-size:13px; line-height:1.35}
+
+    /* PROCESS */
+    .process{
+      border:1px solid var(--line); border-radius:var(--radius);
+      padding:16px; background:#fff; box-shadow: var(--shadow);
+    }
+    .processRow{
+      display:grid;
+      grid-template-columns:1fr auto 1fr auto 1fr;
+      gap:10px;
+      align-items:stretch;
+    }
+    .step{
+      border:1px solid rgba(231,237,245,.9);
+      background: var(--card);
+      border-radius:var(--radius);
+      padding:14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .step:before{
+      content:"";
+      position:absolute; inset:auto -120px -120px auto;
+      width:240px; height:240px; border-radius:999px;
+      background: radial-gradient(circle at 30% 30%, rgba(0,168,255,.10), rgba(0,208,132,.10), transparent 65%);
+      filter: blur(2px);
+    }
+    .stepInner{position:relative}
+    .stepHead{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px}
+    .stepNum{
+      width:28px; height:28px; border-radius:999px;
+      background:#fff;
+      border:1px solid rgba(217,227,240,.9);
+      display:flex; align-items:center; justify-content:center;
+      font-weight:1100;
+    }
+    .stepTitle{font-weight:1100; margin:0; font-size:15px}
+    .stepText{margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.45}
+    .arrow{
+      width:42px; height:42px; border-radius:999px;
+      border:1px solid rgba(231,237,245,.9);
+      background:#fff;
+      display:flex; align-items:center; justify-content:center;
+      color:rgba(11,18,32,.55);
+      box-shadow: 0 10px 20px rgba(10,20,40,.05);
+      align-self:center;
+    }
+    .arrow svg{width:18px; height:18px}
+
+    /* CALC */
+    .calc{
+      border:1px solid var(--line); border-radius:var(--radius);
+      padding:18px; background:#fff; box-shadow: var(--shadow);
+    }
+    .calcHead{
+      background: linear-gradient(180deg, #F4F7FB, #F1F6FB);
+      border-radius:var(--radius);
+      padding:16px;
+      border:1px solid rgba(231,237,245,.75);
+    }
+    .calcHeadTop{
+      display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+      margin-bottom:12px;
+    }
+    .calcHeadTop .title{font-weight:1100; font-size:18px}
+
+    .inputs{
+      display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+    }
+
+    label{display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--muted)}
+    input{
+      border:1px solid #D9E3F0; border-radius:12px; padding:10px 12px;
+      font-size:14px; outline:none; background:#fff; color:var(--text);
+    }
+    input:focus{box-shadow: var(--focus); border-color: rgba(0,168,255,.55)}
+
+    .rangeWrap{
+      background:#fff; border:1px solid #D9E3F0; border-radius:14px;
+      padding:10px 12px;
+    }
+    .rangeTop{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px}
+    .rangeValue{
+      font-weight:1100; font-size:13px; color:#102033;
+      background: var(--card2); border:1px solid rgba(217,227,240,.8);
+      padding:6px 10px; border-radius:999px;
+      white-space:nowrap;
+    }
+
+    input[type="range"]{
+      width:100%;
+      -webkit-appearance:none;
+      appearance:none;
+      height:10px;
+      background: linear-gradient(90deg, rgba(0,208,132,.85), rgba(0,168,255,.85));
+      border-radius:999px;
+      outline:none;
+      padding:0;
+    }
+    input[type="range"]::-webkit-slider-thumb{
+      -webkit-appearance:none;
+      appearance:none;
+      width:20px; height:20px;
+      border-radius:999px;
+      background:#fff;
+      border:3px solid rgba(0,168,255,.85);
+      box-shadow: 0 6px 14px rgba(10,20,40,.18);
+      cursor:pointer;
+    }
+    input[type="range"]::-moz-range-thumb{
+      width:20px; height:20px;
+      border-radius:999px;
+      background:#fff;
+      border:3px solid rgba(0,168,255,.85);
+      box-shadow: 0 6px 14px rgba(10,20,40,.18);
+      cursor:pointer;
+    }
+
+    .hintRow{
+      display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; align-items:center;
+      color:var(--muted); font-size:12px;
+    }
+    .toggle{
+      display:flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border:1px solid rgba(231,237,245,.9);
+      border-radius:999px; background:#fff;
+    }
+    .toggle input{width:16px; height:16px}
+    .inlineInputs{
+      display:grid; grid-template-columns:1fr 1fr; gap:10px;
+      margin-top:10px;
+    }
+
+    .cols{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px}
+    .col{
+      border:1px solid var(--line); border-radius:var(--radius); padding:14px; background:#fff;
+    }
+    .coltitle{display:flex; align-items:center; justify-content:space-between; gap:8px; font-weight:1100; margin-bottom:8px}
+    .coltitleLeft{display:flex; align-items:center; gap:8px}
+    .badgeIcon{
+      width:22px; height:22px; border-radius:999px; display:flex; align-items:center; justify-content:center;
+      font-size:12px; font-weight:1100;
+    }
+    .bad{background:var(--redSoft); color: var(--av-red)}
+    .good{background:var(--greenSoft); color: #0a7b55}
+
+    .tag{
+      font-size:12px;
+      font-weight:1100;
+      padding:6px 10px;
+      border-radius:999px;
+      background: rgba(0,208,132,.18);
+      color:#0b5e41;
+      border:1px solid rgba(0,208,132,.30);
+      white-space:nowrap;
+    }
+
+    .card{
+      background: var(--card);
+      border-radius:var(--radius2);
+      padding:12px;
+      margin-bottom:10px;
+      border:1px solid rgba(231,237,245,.75);
+      position:relative;
+    }
+    .card .k{color:var(--muted); font-size:12px; margin-bottom:6px}
+    .card .v{font-weight:1100; font-size:18px; letter-spacing:.2px}
+
+    .accentBlue{background: var(--blueSoft)}
+    .accentGreen{background: var(--greenSoft)}
+    .accentPurple{background: var(--purpleSoft)}
+    .total{background: #EAF8FF}
+
+    .pillCorner{
+      position:absolute;
+      top:-10px; right:14px;
+      background: rgba(0,208,132,.95);
+      color:#083a2b;
+      font-size:12px;
+      font-weight:1100;
+      padding:6px 10px;
+      border-radius:999px;
+      border: 1px solid rgba(0,208,132,.45);
+      box-shadow: 0 12px 24px rgba(0,208,132,.15);
+    }
+
+    .breakdown{
+      margin-top:10px;
+      padding:12px;
+      border-radius:var(--radius2);
+      border:1px dashed rgba(0,168,255,.45);
+      background: rgba(0,168,255,.06);
+      font-size:13px;
+      color:#0c1a2e;
+      line-height:1.45;
+    }
+    .breakdown b{font-weight:1100}
+    .mono{font-variant-numeric: tabular-nums; letter-spacing:.1px}
+
+    /* delta panel (no button inside) */
+    .bottom{
+      margin-top:12px;
+      background: linear-gradient(180deg, rgba(0,208,132,.16), rgba(0,208,132,.10));
+      border-radius:var(--radius);
+      padding:16px;
+      border:1px solid rgba(0,208,132,.28);
+    }
+    .bigLabel{color:#1f3b2a; font-size:13px}
+    .bigValue{font-weight:1200; font-size:28px; margin-top:2px}
+    .bigSub{color:#1f3b2a; opacity:.82; font-size:13px; margin-top:4px}
+
+    /* Big CTA below */
+    .cta{
+      margin-top:14px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:18px;
+      background:#fff;
+      box-shadow: var(--shadow);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .ctaText{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.45;
+      margin:0;
+      max-width:740px;
+    }
+    .btnXL{
+      padding:16px 20px;
+      border-radius:16px;
+      font-size:16px;
+      font-weight:1100;
+      min-width:320px;
+    }
+
+    .footer{
+      margin-top:22px; padding-top:14px; border-top:1px solid var(--line);
+      color:var(--muted); font-size:12px; display:flex; justify-content:space-between;
+      gap:12px; flex-wrap:wrap;
+    }
+
+    @media(max-width:980px){
+      h1{font-size:30px}
+      .inputs{grid-template-columns:1fr}
+      .cols{grid-template-columns:1fr}
+      .inlineInputs{grid-template-columns:1fr}
+      .processRow{grid-template-columns:1fr}
+      .arrow{display:none}
+      .btnXL{min-width:100%}
+      .cta{display:grid}
+    }
+  
+    /* MODAL */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:9999;
+      padding:18px;
+    }
+    .modal.open{display:flex}
+    .modalBackdrop{
+      position:absolute; inset:0;
+      background: rgba(11,18,32,.42);
+      backdrop-filter: blur(6px);
+    }
+    .modalCard{
+      position:relative;
+      width:min(560px, 100%);
+      background:#fff;
+      border-radius: var(--radius);
+      border:1px solid rgba(231,237,245,.85);
+      box-shadow: 0 20px 60px rgba(10,20,40,.22);
+      overflow:hidden;
+    }
+    .modalHead{
+      padding:16px 18px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .modalTitle{
+      margin:0;
+      font-size:18px;
+      font-weight:1100;
+      line-height:1.2;
+    }
+    .modalSub{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.4;
+    }
+    .modalClose{
+      border:none;
+      background: transparent;
+      cursor:pointer;
+      padding:6px;
+      border-radius:12px;
+      color: rgba(11,18,32,.65);
+    }
+    .modalClose:hover{background: rgba(11,18,32,.04)}
+    .modalBody{padding:16px 18px}
+    .formGrid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    select{
+      border:1px solid #D9E3F0; border-radius:12px; padding:10px 12px;
+      font-size:14px; outline:none; background:#fff; color:var(--text);
+    }
+    select:focus{box-shadow: var(--focus); border-color: rgba(0,168,255,.55)}
+    .formGrid .full{grid-column:1 / -1}
+    .error{
+      margin:10px 0 0;
+      color: var(--av-red);
+      font-size:13px;
+    }
+    .modalFooter{
+      padding:16px 18px;
+      border-top:1px solid var(--line);
+      background: linear-gradient(180deg, #FFFFFF, #F7FAFF);
+      display:flex;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    @media(max-width:520px){
+      .formGrid{grid-template-columns:1fr}
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="logoDots" aria-hidden="true">
+          <span style="background:var(--av-blue)"></span>
+          <span style="background:var(--av-green)"></span>
+          <span style="background:var(--av-red)"></span>
+          <span style="background:var(--av-purple)"></span>
+        </div>
+        <span>Комфортная сделка</span>
+      </div>
+      <div></div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="heroCard">
+        <div class="heroContent">
+          <h1>Посчитайте выгоду от участия в программе за 3 месяца</h1>
+          <p class="sub">
+            С помощью калькулятора посчитайте эффект от программы для вашего агентства
+          </p>
+
+          <div class="btnRow">
+            <button class="btn btnPrimary" onclick="document.getElementById('process').scrollIntoView({behavior:'smooth'})">Как работает программа</button>
+            <button class="btn btnGhost" onclick="document.getElementById('calc').scrollIntoView({behavior:'smooth'})">Перейти к калькулятору</button>
+            <button class="btn btnBlue" onclick="openLeadModal()">Отправить заявку</button>
+          </div>
+
+          <div class="bullets">
+            <div class="bullet">
+              <div class="dot">✓</div>
+              <div>
+                <b>До 60% можно увеличить количество сделок по текущей базе объектов </b>
+                <div class="sub" style="margin:4px 0 0">Каждое объявление в программе получает усиленное продвижение на площадке до момента продажи</div>
+              </div>
+            </div>
+            <div class="bullet">
+              <div class="dot">✓</div>
+              <div>
+                <b>Получайте контакты новых собственников - помогайте с продажей и подбирайте альтернативу.</b>
+                <div class="sub" style="margin:4px 0 0">В рамках программы вы будете получать контакты минимум 2 новых собственников за каждую успешную сделку</div>
+              </div>
+            </div>
+            <div class="bullet">
+              <div class="dot">✓</div>
+              <div>
+                <b>Прозрачный рост дохода</b>
+                <div class="sub" style="margin:4px 0 0">Наглядно показываем как увеличивается ваш доход вместе с программой</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROCESS moved ABOVE calc -->
+    <div class="section" id="process">
+      <div class="sectionTitle">
+        <h2>Как работает программа</h2>
+        <p>3 шага до результата</p>
+      </div>
+
+      <div class="process">
+        <div class="processRow">
+          <div class="step">
+            <div class="stepInner">
+              <div class="stepHead">
+                <div class="stepNum">1</div>
+                <div style="flex:1"></div>
+              </div>
+              <p class="stepTitle">Подключение партнёра</p>
+              <p class="stepText">Вы подключаетесь к программе, знакомитесь с рекомендациями по процессу обработки лидов и движению сделок.</p>
+            </div>
+          </div>
+
+          <div class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 5l8 7-8 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="step">
+            <div class="stepInner">
+              <div class="stepHead">
+                <div class="stepNum">2</div>
+                <div style="flex:1"></div>
+              </div>
+              <p class="stepTitle">Увеличьте количество сделок по своим объектам</p>
+              <p class="stepText">Добавляете свои объекты в программу и получаете больше сделок за счет усиленного продвижения</p>
+            </div>
+          </div>
+
+          <div class="arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M8 5l8 7-8 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="step">
+            <div class="stepInner">
+              <div class="stepHead">
+                <div class="stepNum">3</div>
+                <div style="flex:1"></div>
+              </div>
+              <p class="stepTitle">Новые сделки по лидам от программы</p>
+              <p class="stepText">Получаете новые контакты собственников, помогаете им с продажей недвижимости, а также с подбором новой квартиры на вторичке или в новостройке</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALC -->
+    <div class="section" id="calc">
+      <div class="sectionTitle">
+        <h2>Параметры портфеля</h2>
+        <p></p>
+      </div>
+
+      <div class="calc">
+        <div class="calcHead">
+          <div class="calcHeadTop">
+            <div class="title">Введите параметры</div>
+          </div>
+
+          <div class="inputs">
+            <label>Количество объектов (N)
+              <div class="rangeWrap">
+                <div class="rangeTop">
+                  <span class="sub" style="margin:0">Диапазон: 1–500</span>
+                  <span class="rangeValue mono" id="lab_n">100</span>
+                </div>
+                <input id="in_n" type="range" min="1" max="500" value="100" />
+              </div>
+            </label>
+
+            <label>Средняя комиссия агента, ₽
+              <div class="rangeWrap">
+                <div class="rangeTop">
+                  <span class="sub" style="margin:0">Диапазон: 30 000–300 000</span>
+                  <span class="rangeValue mono" id="lab_fee">100 000 ₽</span>
+                </div>
+                <input id="in_fee" type="range" min="30000" max="300000" step="1000" value="100000" />
+              </div>
+            </label>
+
+            <label>Конверсия без программы, %
+              <input id="in_cb_pct" type="number" min="0" max="100" step="1" value="25">
+            </label>
+          </div>
+
+          <div class="hintRow">
+            <div class="toggle">
+              <input id="toggle_spend" type="checkbox" />
+              <span style="font-size:12px; color:var(--muted)">Указать расходы на размещение и продвижение вручную</span>
+            </div>
+            <span>
+              Если не включать — расходы считаются автоматически:
+              <b>N × 500 × 3</b> (размещение) + <b>N × 500</b> (продвижение).
+            </span>
+          </div>
+
+          <div class="inlineInputs" id="manual_spend_block" style="display:none">
+            <label>Расходы на размещение за 3 месяца, ₽
+              <input id="in_place_manual" type="text" inputmode="numeric" placeholder="например, 150 000">
+            </label>
+            <label>Расходы на продвижение, ₽
+              <input id="in_promo_manual" type="text" inputmode="numeric" placeholder="например, 50 000">
+            </label>
+          </div>
+        </div>
+
+        <div class="cols" style="margin-top:14px">
+          <!-- BASE -->
+          <div class="col">
+            <div class="coltitle">
+              <div class="coltitleLeft"><span class="badgeIcon bad">✕</span>Без программы</div>
+              <span></span>
+            </div>
+
+            <div class="card">
+              <div class="k">Сделки за 3 месяца</div>
+              <div class="v mono" id="out_deals_base">—</div>
+            </div>
+
+            <div class="card">
+              <div class="k">Комиссия со сделок</div>
+              <div class="v mono" id="out_gross_base">—</div>
+            </div>
+
+            <div class="card">
+              <div class="k">Расходы на размещение</div>
+              <div class="v mono" id="out_place_base">—</div>
+            </div>
+
+            <div class="card">
+              <div class="k">Расходы на продвижение</div>
+              <div class="v mono" id="out_promo_base">—</div>
+            </div>
+
+            <div class="card total">
+              <div class="k">Итоговый доход за 3 месяца</div>
+              <div class="v mono" id="out_income_base">—</div>
+            </div>
+          </div>
+
+          <!-- PROGRAM -->
+          <div class="col">
+            <div class="coltitle">
+              <div class="coltitleLeft"><span class="badgeIcon good">✓</span>С «Комфортной сделкой»</div>
+              <span class="tag">Конверсия 40%</span>
+            </div>
+
+            <!-- Экономия поднята вверх -->
+            <div class="card accentBlue" style="border-color: rgba(0,208,132,.22)">
+              <div class="pillCorner">Экономия</div>
+              <div class="k">Расходы на размещение и продвижение</div>
+              <div class="v mono" id="out_spend_prog">0 ₽</div>
+              <div class="sub mono" id="out_spend_saving" style="margin:6px 0 0; font-size:13px; color:rgba(0,208,132,.95)">—</div>
+            </div>
+
+            <div class="card accentGreen">
+              <div class="k">Свои сделки за 3 месяца</div>
+              <div class="v mono" id="out_deals_prog">—</div>
+            </div>
+
+            <div class="card">
+              <div class="k">Доход по своим объектам <span class="mono" id="out_own_uplift" style="color:rgba(11,18,32,.6)"></span></div>
+              <div class="v mono" id="out_income_own_net">—</div>
+              <div class="sub" style="margin:6px 0 0; font-size:13px; color:var(--muted)">
+                С учетом вычета комиссии Авито <b>~15% за сделку</b>
+              </div>
+            </div>
+
+            <div class="card accentPurple">
+              <div class="pillCorner" style="background: rgba(0,208,132,.90); border-color: rgba(0,208,132,.35)">Новое!</div>
+              <div class="k">Дополнительные лиды собственников Комфортной сделки</div>
+              <div class="v mono" id="out_leads">—</div>
+            </div>
+
+            <div class="card accentBlue">
+              <div class="k">Дополнительные сделки по лидам от программы</div>
+              <div class="v mono" id="out_deals_leads">—</div>
+            </div>
+
+            <div class="card">
+              <div class="k">Доход от продажи объектов собственников Комфортной сделки</div>
+              <div class="v mono" id="out_income_deals_leads_net">—</div>
+              <div class="sub" style="margin:6px 0 0; font-size:13px; color:var(--muted)">
+                С учетом вычета комиссии Авито <b>35% за сделку</b>
+              </div>
+            </div>
+
+            <div class="card accentPurple">
+              <div class="k">Альтернативные сделки (подбор вторички / новостройки)</div>
+              <div class="v mono" id="out_alt_deals">—</div>
+            </div>
+
+            <div class="card">
+              <div class="k">Доход от альтернативных сделок</div>
+              <div class="v mono" id="out_income_alt">—</div>
+            </div>
+
+            <div class="card total">
+              <div class="k">Итоговый доход за 3 месяца</div>
+              <div class="v mono" id="out_income_prog">—</div>
+              <div class="breakdown" id="out_breakdown">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- delta (no button inside) -->
+        <div class="bottom">
+          <div class="bigLabel">Дополнительная выгода за 3 месяца</div>
+          <div class="bigValue mono" id="out_delta">—</div>
+          <div class="bigSub mono" id="out_delta_pct">—</div>
+        </div>
+
+        <!-- Big CTA below -->
+        
+        <div class="cta" id="cta">
+          <p class="ctaText">
+            Нажмите кнопку — откроется форма заявки. Мы получим ваши контакты и результаты расчёта, чтобы быстро связаться и рассказать, как подключиться.
+          </p>
+          <button class="btn btnPrimary btnXL" id="btn_open_lead">Стать партнёром программы</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+
+      <div>© Комфортная сделка</div>
+      <div>Контакты · Вопросы</div>
+    </div>
+
+  </div>
+
+<script>
+window.addEventListener('DOMContentLoaded', function(){
+  const months = 3;
+
+  const CP_FIXED = 0.40;        // конверсия с программой фикс
+  const OWN_FEE_FIXED = 15000;  // комиссия Авито по своим сделкам: 15 000 ₽/сделку (прибл. ~15%)
+  const LEADS_FEE_RATE = 0.35;  // комиссия Авито по лидам: 35% от комиссии агента
+
+  const el = (id)=>document.getElementById(id);
+  const fmtMoney = (n) => new Intl.NumberFormat('ru-RU').format(Math.round(n)) + " ₽";
+  const fmtNum = (n) => new Intl.NumberFormat('ru-RU').format(Math.round(n));
+  const ceil = (n) => Math.ceil(n);
+
+  const parseNum = (s) => {
+    if (!s) return null;
+    const cleaned = String(s).replace(/[^\d.,-]/g,'').replace(',','.');
+    const v = parseFloat(cleaned);
+    return Number.isFinite(v) ? v : null;
+  }
+
+  function updateRangeLabels(){
+    const N = parseFloat(el('in_n').value || 0);
+    const fee = parseFloat(el('in_fee').value || 0);
+    el('lab_n').textContent = fmtNum(N);
+    el('lab_fee').textContent = fmtMoney(fee);
+  }
+
+  function readInputs(){
+    const N = Math.max(1, parseFloat(el('in_n').value || 0));
+    const cbPct = Math.min(100, Math.max(0, parseFloat(el('in_cb_pct').value || 0)));
+    const cb = cbPct / 100;
+    const cp = CP_FIXED;
+
+    const fee = Math.max(0, parseFloat(el('in_fee').value || 0));
+    const manual = el('toggle_spend').checked;
+
+    let placeManual = null, promoManual = null;
+    if(manual){
+      placeManual = parseNum(el('in_place_manual').value);
+      promoManual = parseNum(el('in_promo_manual').value);
+    }
+    return {N, cb, cbPct, cp, fee, manual, placeManual, promoManual};
+  }
+
+  function calc(){
+    const {N, cb, cbPct, cp, fee, manual, placeManual, promoManual} = readInputs();
+
+    // Авто-расходы (за 3 месяца)
+    const placeAuto = N * 500 * months; // размещение
+    const promoAuto = N * 500;          // продвижение
+
+    const placeBase = (manual && placeManual !== null) ? placeManual : placeAuto;
+    const promoBase = (manual && promoManual !== null) ? promoManual : promoAuto;
+
+    // Без программы
+    const dealsBase = N * cb;
+    const grossBase = dealsBase * fee; // Комиссия со сделок (промежуточный итог)
+    const incomeBase = grossBase - placeBase - promoBase;
+
+    // Базовый доход "по своим объектам" (для % uplift): это просто grossBase
+    const baseOwnIncome = grossBase;
+
+    // С программой — свои сделки
+    const dealsProg = N * cp;
+
+    // Доход по своим объектам (после вычета комиссии Авито)
+    const avitoOwn = dealsProg * OWN_FEE_FIXED;
+    const incomeOwn = (dealsProg * fee) - avitoOwn;
+
+    // uplift (%)
+    const uplift = baseOwnIncome > 0 ? (incomeOwn / baseOwnIncome - 1) * 100 : null;
+
+    // Лиды собственников
+    const leads = dealsProg * 2;
+
+    // Сделки из лидов (модель)
+    const dealsLeads = ceil(N * cp * 2 * 0.4 * 0.4);
+
+    // Доход от сделок из лидов (после вычета 35%)
+    const incomeDealsLeads = dealsLeads * fee * (1 - LEADS_FEE_RATE);
+
+    // Альтернативные сделки
+    const altDeals = ceil(dealsLeads * 0.5);
+    const incomeAlt = altDeals * 150000;
+
+    // Расходы в программе = 0, экономия = расходы base
+    const spendProg = 0;
+    const savingSpend = placeBase + promoBase;
+
+    // Итог с программой
+    const incomeProg = incomeOwn + incomeDealsLeads + incomeAlt - spendProg;
+
+    const delta = incomeProg - incomeBase;
+    const deltaPct = incomeBase !== 0 ? (incomeProg / incomeBase - 1) * 100 : null;
+
+    // Render BASE
+    el('out_deals_base').textContent = `${fmtNum(dealsBase)} сделок`;
+    el('out_gross_base').textContent = fmtMoney(grossBase);
+    el('out_place_base').textContent = fmtMoney(placeBase);
+    el('out_promo_base').textContent = fmtMoney(promoBase);
+    el('out_income_base').textContent = fmtMoney(incomeBase);
+
+    // Render PROGRAM
+    el('out_spend_prog').textContent = fmtMoney(spendProg);
+    el('out_spend_saving').textContent = `−${fmtMoney(savingSpend)}`;
+
+    el('out_deals_prog').textContent = `${fmtNum(dealsProg)} сделок`;
+    el('out_income_own_net').textContent = fmtMoney(incomeOwn);
+    el('out_own_uplift').textContent = (uplift === null) ? "" : `(${uplift >= 0 ? "+" : ""}${Math.round(uplift)}%)`;
+
+    el('out_leads').textContent = `${fmtNum(leads)} контактов`;
+    el('out_deals_leads').textContent = `${fmtNum(dealsLeads)} сделок`;
+    el('out_income_deals_leads_net').textContent = fmtMoney(incomeDealsLeads);
+
+    el('out_alt_deals').textContent = `${fmtNum(altDeals)} сделок`;
+    el('out_income_alt').textContent = fmtMoney(incomeAlt);
+
+    el('out_income_prog').textContent = fmtMoney(incomeProg);
+
+    // Breakdown — без "NET" и с нужными формулировками
+    el('out_breakdown').innerHTML =
+      `<div class="mono"><b>Итог =</b> ${fmtMoney(incomeOwn)} (по своим объектам) + ` +
+      `${fmtMoney(incomeDealsLeads)} (сделки по продаже объектов собственников Комфортной сделки) + ` +
+      `${fmtMoney(incomeAlt)} (альтернативные сделки)</div>`;
+
+    el('out_delta').textContent = `${fmtMoney(delta)}`;
+    el('out_delta_pct').textContent = (deltaPct === null)
+      ? ``
+      : `≈ ${Math.round(deltaPct)}% рост дохода за счет участия в программе`;
+
+    window.__KS_CALC_RESULT__ = {
+      months, N,
+      cb_pct: cbPct,
+      cb, cp_fixed: cp,
+      fee,
+      manual_spend: manual,
+      place_base: placeBase,
+      promo_base: promoBase,
+      deals_base: dealsBase,
+      gross_base: grossBase,
+      income_base: incomeBase,
+
+      deals_prog: dealsProg,
+      income_own: incomeOwn,
+      uplift_pct: uplift,
+
+      leads,
+      deals_leads: dealsLeads,
+      income_deals_leads: incomeDealsLeads,
+
+      alt_deals: altDeals,
+      income_alt: incomeAlt,
+
+      spend_prog: spendProg,
+      saving_spend: savingSpend,
+
+      income_prog: incomeProg,
+      delta
+    };
+
+    return window.__KS_CALC_RESULT__;
+  }
+
+  
+  // ===== Заявка (модальное окно) =====
+  const leadModal = el('lead_modal');
+  const leadBackdrop = el('lead_backdrop');
+  const leadClose = el('lead_close');
+  const leadForm = el('lead_form');
+  const leadErr = el('lead_error');
+
+  function openLeadModal(){
+    // перед открытием — обновим расчёт, чтобы в письмо ушли актуальные значения
+    calc();
+    leadErr.textContent = "";
+    leadModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    // фокус на первом поле
+    setTimeout(()=>{ el('lead_type').focus(); }, 50);
+  }
+
+  function closeLeadModal(){
+    leadModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  window.openLeadModal = openLeadModal;
+
+  [leadBackdrop, leadClose].forEach(node => node.addEventListener('click', closeLeadModal));
+  window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && leadModal.classList.contains('open')) closeLeadModal(); });
+
+  // Маска телефона: +7 (___) ___-__-__
+  function maskPhone(value){
+    const digits = (value || "").replace(/\D/g, "");
+    // убираем ведущую 7/8 если пользователь вставил полный номер
+    let d = digits;
+    if(d.startsWith("8")) d = "7" + d.slice(1);
+    if(d.startsWith("7")) d = d.slice(1); // оставляем только 10 цифр после +7
+    d = d.slice(0, 10);
+
+    const parts = [];
+    if(d.length > 0) parts.push("(" + d.slice(0, Math.min(3, d.length)));
+    if(d.length >= 3) parts[0] = "(" + d.slice(0,3) + ")";
+    let out = "+7 ";
+    out += parts.length ? parts[0] : "(";
+    if(d.length <= 3) return out;
+
+    out += " " + d.slice(3, Math.min(6, d.length));
+    if(d.length <= 6) return out;
+
+    out += "-" + d.slice(6, Math.min(8, d.length));
+    if(d.length <= 8) return out;
+
+    out += "-" + d.slice(8, 10);
+    return out;
+  }
+
+  const phoneInput = el('lead_phone');
+  phoneInput.addEventListener('input', (e)=>{
+    const cursorAtEnd = phoneInput.selectionStart === phoneInput.value.length;
+    phoneInput.value = maskPhone(phoneInput.value);
+    if(cursorAtEnd) phoneInput.setSelectionRange(phoneInput.value.length, phoneInput.value.length);
+  });
+  phoneInput.addEventListener('focus', ()=>{
+    if(!phoneInput.value) phoneInput.value = "+7 (";
+  });
+
+  function getPhoneDigits(){
+    const d = (phoneInput.value || "").replace(/\D/g,"");
+    // ожидаем 11 цифр: 7 + 10
+    if(d.length === 11 && d.startsWith("7")) return d;
+    // если пользователь не ввёл 7 — попробуем добавить
+    if(d.length === 10) return "7" + d;
+    return null;
+  }
+
+  function buildEmailBody(r, lead){
+    const lines = [
+      "Заявка на участие в программе «Комфортная сделка»",
+      "",
+      "Контакты:",
+      `• Тип: ${lead.type}`,
+      `• Город: ${lead.city}`,
+      `• Телефон: ${lead.phonePretty}`,
+      "",
+      "Параметры портфеля:",
+      `• Объекты (N): ${fmtNum(r.N)}`,
+      `• Комиссия агента: ${fmtMoney(r.fee)}`,
+      `• Конверсия без программы: ${r.cb_pct}%`,
+      `• Конверсия с программой (фикс.): 40%`,
+      r.manual_spend
+        ? `• Расходы (ручные): размещение ${fmtMoney(r.place_base)}, продвижение ${fmtMoney(r.promo_base)}`
+        : `• Расходы (авто): размещение ${fmtMoney(r.place_base)}, продвижение ${fmtMoney(r.promo_base)}`,
+      "",
+      `Период расчёта: ${r.months} месяца`,
+      "",
+      "Результаты:",
+      `• Доход без программы: ${fmtMoney(r.income_base)}`,
+      `• Доход с программой: ${fmtMoney(r.income_prog)}`,
+      `• Доп. выгода: ${fmtMoney(r.delta)}`,
+      "",
+      "Детализация (с программой):",
+      `• По своим объектам: ${fmtMoney(r.income_own)}`,
+      `• Собственники Комфортной сделки: ${fmtNum(r.leads)} контактов`,
+      `• Доход от продажи объектов собственников Комфортной сделки: ${fmtMoney(r.income_deals_leads)}`,
+      `• Альтернативные сделки: ${fmtMoney(r.income_alt)}`,
+      `• Экономия на размещении/продвижении: −${fmtMoney(r.saving_spend)}`
+    ];
+    return lines.join("\n");
+  }
+
+  function submitLead(){
+    const type = el('lead_type').value;
+    const city = el('lead_city').value;
+    const phoneDigits = getPhoneDigits();
+
+    if(!type || !city || !phoneDigits){
+      leadErr.textContent = "Пожалуйста, заполните тип, город и корректный номер телефона.";
+      return;
+    }
+
+    const r = window.__KS_CALC_RESULT__ || calc();
+
+    // Человекочитаемое резюме + JSON-пейлоад (в письмо)
+    const typeLabel = type === "agent" ? "Агент" : "Агентство";
+    const summary =
+      `Тип: ${typeLabel}
+`+
+      `Город: ${city}
+`+
+      `Телефон: ${phoneInput.value}
+
+`+
+      `Период: ${r.months} месяца
+`+
+      `Доход без программы: ${fmtMoney(r.income_base)}
+`+
+      `Доход с программой: ${fmtMoney(r.income_prog)}
+`+
+      `Доп. выгода: ${fmtMoney(r.delta)}
+
+`+
+      `Детализация (с программой):
+`+
+      `— По своим объектам: ${fmtMoney(r.income_own)}
+`+
+      `— Контакты собственников Комфортной сделки: ${fmtNum(r.leads)}
+`+
+      `— Доход по лидам Комфортной сделки: ${fmtMoney(r.income_deals_leads)}
+`+
+      `— Альтернативные сделки: ${fmtMoney(r.income_alt)}
+`+
+      `— Экономия на размещении/продвижении: −${fmtMoney(r.saving_spend)}
+`;
+
+    const payload = {
+      partner_type: typeLabel,
+      city,
+      phone: phoneInput.value,
+      calc: r
+    };
+
+    el('lead_calc_summary').value = summary;
+    el('lead_calc_payload').value = JSON.stringify(payload);
+
+    // AJAX отправка на Formspree, чтобы не уводить со страницы
+    const form = leadForm;
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Отправляем…";
+    leadErr.textContent = "";
+
+    const formData = new FormData(form);
+    fetch(form.action, {
+      method: "POST",
+      body: formData,
+      headers: { "Accept": "application/json" }
+    })
+    .then(async (res)=>{
+      if(res.ok){
+        // success UI
+        submitBtn.textContent = "Отправлено ✓";
+        const ok = document.createElement('div');
+        ok.style.marginTop = "10px";
+        ok.style.color = "rgba(11,18,32,.75)";
+        ok.style.fontSize = "13px";
+        ok.textContent = "Спасибо! Заявка отправлена. Мы скоро свяжемся.";
+        leadErr.replaceWith(ok);
+        // reset
+        setTimeout(()=>{
+          form.reset();
+          phoneInput.value = "";
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Стать партнёром программы";
+          // восстановим блок ошибки (на будущее)
+          const err = document.createElement('div');
+          err.className = "error";
+          err.id = "lead_error";
+          err.setAttribute("aria-live","polite");
+          ok.replaceWith(err);
+          // обновим ссылки на error
+          window.__leadErrRef = err;
+          closeLeadModal();
+        }, 900);
+      } else {
+        const data = await res.json().catch(()=>null);
+        const msg = (data && data.errors && data.errors.length) ? data.errors[0].message : "Не удалось отправить заявку. Попробуйте ещё раз.";
+        leadErr.textContent = msg;
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Стать партнёром программы";
+      }
+    })
+    .catch(()=>{
+      leadErr.textContent = "Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз.";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Стать партнёром программы";
+    });
+  }
+
+    const r = window.__KS_CALC_RESULT__ || calc();
+
+    const lead = {
+      type: type === "agent" ? "Агент" : "Агентство",
+      city,
+      phoneDigits,
+      phonePretty: phoneInput.value
+    };
+
+    const subject = "Заявка на участие в «Комфортной сделке»";
+    const body = buildEmailBody(r, lead);
+  // (legacy mailto removed)
+  }
+
+  el('btn_open_lead').addEventListener('click', openLeadModal);
+
+  // Валидация/отправка
+  leadForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    submitLead();
+  });
+
+  // Init
+  updateRangeLabels();
+  calc();
+});
+</script>
+
+
+
+  <!-- LEAD MODAL -->
+  <div class="modal" id="lead_modal" aria-hidden="true">
+    <div class="modalBackdrop" id="lead_backdrop"></div>
+
+    <div class="modalCard" role="dialog" aria-modal="true" aria-labelledby="lead_title">
+      <div class="modalHead">
+        <div>
+          <h3 class="modalTitle" id="lead_title">Стать партнёром программы</h3>
+          <p class="modalSub">Заполните 3 поля — заявка уйдёт на почту, вместе с результатами расчёта.</p>
+        </div>
+        <button class="modalClose" id="lead_close" aria-label="Закрыть">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modalBody">
+        <form id="lead_form" action="https://formspree.io/f/xpqjqnrb" method="POST">
+          <div class="formGrid">
+            <label>Вы агент или агентство?
+              <select id="lead_type" name="partner_type" required>
+                <option value="" selected disabled>Выберите вариант</option>
+                <option value="agent">Агент</option>
+                <option value="agency">Агентство</option>
+              </select>
+            </label>
+
+            <label>Город работы
+              <select id="lead_city" name="city" required>
+                <option value="" selected disabled>Выберите город</option>
+                <option>Воронеж</option>
+                <option>Екатеринбург</option>
+                <option>Казань</option>
+                <option>Ростов-на-Дону</option>
+                <option>Уфа</option>
+              </select>
+            </label>
+
+            <label class="full">Телефон
+              <input id="lead_phone" name="phone" type="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+            </label>
+          </div>
+
+          <div class="error" id="lead_error" aria-live="polite"></div>
+
+          
+          <!-- Honeypot (spam trap) -->
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+          <!-- Calculator payload -->
+          <input type="hidden" name="calc_payload" id="lead_calc_payload">
+          <input type="hidden" name="calc_summary" id="lead_calc_summary">
+
+          <div class="modalFooter">
+            <button type="button" class="btn btnGhost" onclick="document.getElementById('lead_close').click()">Отмена</button>
+            <button type="submit" class="btn btnPrimary">Стать партнёром программы</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
