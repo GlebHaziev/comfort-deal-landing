@@ -1125,7 +1125,36 @@ window.addEventListener('DOMContentLoaded', function(){
     submitLead();
   });
 
+
+  // Реактивность калькулятора (обновлять при любом изменении полей)
+  const recalc = ()=>{
+    updateRangeLabels();
+    calc();
+  };
+
+  // Ползунки/инпуты
+  ['in_n','in_fee','in_cb_pct','in_place_manual','in_promo_manual'].forEach((id)=>{
+    const node = el(id);
+    if(!node) return;
+    node.addEventListener('input', recalc);
+    node.addEventListener('change', recalc);
+  });
+
+  // Тогглер ручных расходов
+  const toggleSpend = el('toggle_spend');
+  if(toggleSpend){
+    toggleSpend.addEventListener('change', ()=>{
+      // показать/скрыть блок ручного ввода
+      const block = el('manual_spend_block');
+      if(block) block.style.display = toggleSpend.checked ? 'grid' : 'none';
+      recalc();
+    });
+  }
+
   // Init
+  if(el('manual_spend_block') && el('toggle_spend')){
+    el('manual_spend_block').style.display = el('toggle_spend').checked ? 'grid' : 'none';
+  }
   updateRangeLabels();
   calc();
 });
