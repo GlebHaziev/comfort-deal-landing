@@ -1042,37 +1042,22 @@ window.addEventListener('DOMContentLoaded', function(){
 
     const r = window.__KS_CALC_RESULT__ || calc();
 
-    // Человекочитаемое резюме + JSON-пейлоад (в письмо)
     const typeLabel = type === "agent" ? "Агент" : "Агентство";
+
     const summary =
-      `Тип: ${typeLabel}
-`+
-      `Город: ${city}
-`+
-      `Телефон: ${phoneInput.value}
-
-`+
-      `Период: ${r.months} месяца
-`+
-      `Доход без программы: ${fmtMoney(r.income_base)}
-`+
-      `Доход с программой: ${fmtMoney(r.income_prog)}
-`+
-      `Доп. выгода: ${fmtMoney(r.delta)}
-
-`+
-      `Детализация (с программой):
-`+
-      `— По своим объектам: ${fmtMoney(r.income_own)}
-`+
-      `— Контакты собственников Комфортной сделки: ${fmtNum(r.leads)}
-`+
-      `— Доход по лидам Комфортной сделки: ${fmtMoney(r.income_deals_leads)}
-`+
-      `— Альтернативные сделки: ${fmtMoney(r.income_alt)}
-`+
-      `— Экономия на размещении/продвижении: −${fmtMoney(r.saving_spend)}
-`;
+      `Тип: ${typeLabel}\n`+
+      `Город: ${city}\n`+
+      `Телефон: ${phoneInput.value}\n\n`+
+      `Период: ${r.months} месяца\n`+
+      `Доход без программы: ${fmtMoney(r.income_base)}\n`+
+      `Доход с программой: ${fmtMoney(r.income_prog)}\n`+
+      `Доп. выгода: ${fmtMoney(r.delta)}\n\n`+
+      `Детализация (с программой):\n`+
+      `— По своим объектам: ${fmtMoney(r.income_own)}\n`+
+      `— Контакты собственников Комфортной сделки: ${fmtNum(r.leads)}\n`+
+      `— Доход по лидам Комфортной сделки: ${fmtMoney(r.income_deals_leads)}\n`+
+      `— Альтернативные сделки: ${fmtMoney(r.income_alt)}\n`+
+      `— Экономия на размещении/продвижении: −${fmtMoney(r.saving_spend)}\n`;
 
     const payload = {
       partner_type: typeLabel,
@@ -1084,10 +1069,10 @@ window.addEventListener('DOMContentLoaded', function(){
     el('lead_calc_summary').value = summary;
     el('lead_calc_payload').value = JSON.stringify(payload);
 
-    // AJAX отправка на Formspree, чтобы не уводить со страницы
     const form = leadForm;
     const submitBtn = form.querySelector('button[type="submit"]');
     submitBtn.disabled = true;
+    const oldText = submitBtn.textContent;
     submitBtn.textContent = "Отправляем…";
     leadErr.textContent = "";
 
@@ -1099,28 +1084,22 @@ window.addEventListener('DOMContentLoaded', function(){
     })
     .then(async (res)=>{
       if(res.ok){
-        // success UI
         submitBtn.textContent = "Отправлено ✓";
         const ok = document.createElement('div');
         ok.style.marginTop = "10px";
         ok.style.color = "rgba(11,18,32,.75)";
         ok.style.fontSize = "13px";
         ok.textContent = "Спасибо! Заявка отправлена. Мы скоро свяжемся.";
-        leadErr.replaceWith(ok);
-        // reset
+        // покажем сообщение под формой
+        leadErr.textContent = "";
+        leadErr.appendChild(ok);
+
         setTimeout(()=>{
           form.reset();
           phoneInput.value = "";
           submitBtn.disabled = false;
-          submitBtn.textContent = "Стать партнёром программы";
-          // восстановим блок ошибки (на будущее)
-          const err = document.createElement('div');
-          err.className = "error";
-          err.id = "lead_error";
-          err.setAttribute("aria-live","polite");
-          ok.replaceWith(err);
-          // обновим ссылки на error
-          window.__leadErrRef = err;
+          submitBtn.textContent = oldText;
+          leadErr.textContent = "";
           closeLeadModal();
         }, 900);
       } else {
@@ -1128,28 +1107,14 @@ window.addEventListener('DOMContentLoaded', function(){
         const msg = (data && data.errors && data.errors.length) ? data.errors[0].message : "Не удалось отправить заявку. Попробуйте ещё раз.";
         leadErr.textContent = msg;
         submitBtn.disabled = false;
-        submitBtn.textContent = "Стать партнёром программы";
+        submitBtn.textContent = oldText;
       }
     })
     .catch(()=>{
       leadErr.textContent = "Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз.";
       submitBtn.disabled = false;
-      submitBtn.textContent = "Стать партнёром программы";
+      submitBtn.textContent = oldText;
     });
-  }
-
-    const r = window.__KS_CALC_RESULT__ || calc();
-
-    const lead = {
-      type: type === "agent" ? "Агент" : "Агентство",
-      city,
-      phoneDigits,
-      phonePretty: phoneInput.value
-    };
-
-    const subject = "Заявка на участие в «Комфортной сделке»";
-    const body = buildEmailBody(r, lead);
-  // (legacy mailto removed)
   }
 
   el('btn_open_lead').addEventListener('click', openLeadModal);
@@ -1218,8 +1183,8 @@ window.addEventListener('DOMContentLoaded', function(){
           <!-- Honeypot (spam trap) -->
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
           <!-- Calculator payload -->
-          <input type="hidden" name="calc_payload" id="lead_calc_payload">
           <input type="hidden" name="calc_summary" id="lead_calc_summary">
+          <input type="hidden" name="calc_payload" id="lead_calc_payload">
 
           <div class="modalFooter">
             <button type="button" class="btn btnGhost" onclick="document.getElementById('lead_close').click()">Отмена</button>
